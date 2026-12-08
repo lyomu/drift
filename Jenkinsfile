@@ -252,7 +252,7 @@ pipeline {
   Version : ${env.IMAGE_TAG}
   Build   : ${env.BUILD_URL}
 
-To put it live, run devops-infra\scripts\vps8-release.ps1 and choose Drift.
+To put it live, run devops-infra/scripts/vps8-release.ps1 and choose Drift.
 """
                     )
                 }
