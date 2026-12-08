@@ -113,5 +113,11 @@
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
+  },
+  "overrides": {
+    "handlebars": "^4.7.10",
+    "cross-spawn": "^7.1.2",
+    "websocket-driver": "^0.8.3",
+    "proxy-addr": "^2.0.8"
   }
 }
