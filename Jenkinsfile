@@ -236,90 +236,29 @@ pipeline {
             }
         }
 
-        stage('Approval') {
+        // Drift production runs on VPS 8, which Jenkins has no access to by design.
+        // Jenkins tests, builds and publishes; the owner puts a version live with
+        // devops-infra/scripts/vps8-release.ps1.
+        stage('Ready to Release') {
             when { branch 'master' }
             steps {
+                echo "Ready to release: drift ${env.IMAGE_TAG}"
                 catchError(buildResult: 'SUCCESS', stageResult: 'SUCCESS') {
                     mail(
                         to: 'hello@lyomu.com',
-                        subject: "[drift] Approve PRODUCTION deploy — ${env.IMAGE_TAG} (build #${env.BUILD_NUMBER})",
-                        body: """A production deployment is waiting for your approval.
+                        subject: "[drift] Ready to release: ${env.IMAGE_TAG} (build #${env.BUILD_NUMBER})",
+                        body: """A new version passed its checks and is published. Nothing has changed in production.
 
-  Image tag : ${env.IMAGE_TAG}
-  Branch    : ${env.BRANCH_NAME}
-  Build     : #${env.BUILD_NUMBER}
+  Version : ${env.IMAGE_TAG}
+  Build   : ${env.BUILD_URL}
 
-Review and approve (Jenkins login required):
-  ${env.BUILD_URL}input
+To put it live, run devops-infra\scripts\vps8-release.ps1 and choose Drift.
 """
                     )
                 }
-                input message: 'Proceed with production deploy?', ok: 'Deploy'
             }
         }
 
-        stage('Deploy Prod') {
-            when { branch 'master' }
-            // Doesn't reimplement deploy logic in Groovy — SSHes in and runs
-            // the repo's own scripts/deploy.sh (pull -> migrate -> up),
-            // exactly the same script a manual break-glass deploy uses, so
-            // there is one deploy code path, not two.
-            steps {
-                retry(2) {
-                    withCredentials([
-                        sshUserPrivateKey(credentialsId: 'drift-deploy-ssh-key', keyFileVariable: 'SSH_KEY', usernameVariable: 'SSH_USER'),
-                    ]) {
-                        sh """
-                            ssh -o StrictHostKeyChecking=accept-new -i \$SSH_KEY \$SSH_USER@${env.DRIFT_PROD_HOST} \
-                                "DRIFT_IMAGE_TAG=${env.IMAGE_TAG} bash /srv/drift/prod/scripts/deploy.sh"
-                        """
-                    }
-                }
-            }
-        }
-
-        stage('Smoke Tests (Prod)') {
-            when { branch 'master' }
-            steps {
-                withCredentials([sshUserPrivateKey(credentialsId: 'drift-deploy-ssh-key', keyFileVariable: 'SSH_KEY', usernameVariable: 'SSH_USER')]) {
-                    sh """
-                        set -e
-                        # Every container just (re)started for this deploy - each one gets
-                        # its own retry/backoff, not just the API. A single-shot check on
-                        # the others caused two false "smoke test failed" builds (drift #17,
-                        # #20) where the container came up a couple seconds after the check
-                        # ran and prod was actually fine the whole time.
-                        retry_check() {
-                            label="\$1"; shift
-                            for i in 1 2 3 4 5 6; do
-                                if "\$@"; then return 0; fi
-                                echo "\$label not ready yet, retrying..."; sleep 5
-                            done
-                            echo "\$label never became ready"
-                            return 1
-                        }
-                        retry_check api curl -sf https://api.driftsports.app/health
-                        retry_check website curl -sf -o /dev/null https://driftsports.app/
-                        retry_check club-admin curl -sf -o /dev/null https://admin.driftsports.app/
-                        # The platform console sits behind nginx basic auth. Checking it
-                        # with a stored password made the smoke test fail whenever that
-                        # password drifted from the box's htpasswd. Instead check both
-                        # halves without it: the public URL must demand a login (nginx is
-                        # up and the gate is on), and the app must answer on the box.
-                        console_gated() {
-                            [ "\$(curl -s -o /dev/null -w '%{http_code}' https://console.driftsports.app/)" = "401" ]
-                        }
-                        console_app_up() {
-                            ssh -o StrictHostKeyChecking=accept-new -i \$SSH_KEY \$SSH_USER@${env.DRIFT_PROD_HOST} \
-                                "curl -sf -o /dev/null http://127.0.0.1:3007/"
-                        }
-                        retry_check platform-admin-gate console_gated
-                        retry_check platform-admin-app console_app_up
-                        echo "Smoke tests passed."
-                    """
-                }
-            }
-        }
     }
 
     post {
