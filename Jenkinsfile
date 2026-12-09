@@ -193,7 +193,7 @@ pipeline {
             }
             post {
                 always {
-                    sh "docker rm -f ${env.CI_PG} ${env.CI_REDIS} 2>/dev/null || true; docker network rm ${env.CI_NET} 2>/dev/null || true"
+                    sh "docker rm -f -v ${env.CI_PG} ${env.CI_REDIS} 2>/dev/null || true; docker network rm ${env.CI_NET} 2>/dev/null || true"
                 }
             }
         }
