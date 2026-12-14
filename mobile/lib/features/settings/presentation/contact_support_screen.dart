@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/drift_colors.dart';
@@ -14,8 +15,8 @@ const _supportEmail = String.fromEnvironment(
 );
 
 /// Contact Support — `foundation/04-screen-inventory.md` §A.11. A `mailto:`
-/// link via the existing `url_launcher` dependency, not a ticketing
-/// backend — there's no support-desk system anywhere in this stack.
+/// link via the existing `url_launcher` dependency. Tickets and live chat live
+/// under `features/support` and are served by the Growth Hub Support Desk.
 class ContactSupportScreen extends StatelessWidget {
   const ContactSupportScreen({super.key});
 
@@ -55,7 +56,19 @@ class ContactSupportScreen extends StatelessWidget {
             ),
             const SizedBox(height: DriftSpacing.s5),
             DriftButton(
+              label: 'My tickets',
+              onPressed: () => context.push('/settings/support/tickets'),
+            ),
+            const SizedBox(height: DriftSpacing.s2),
+            DriftButton(
+              label: 'Chat with us',
+              variant: DriftButtonVariant.text,
+              onPressed: () => context.push('/settings/support/chat'),
+            ),
+            const SizedBox(height: DriftSpacing.s2),
+            DriftButton(
               label: context.l10n.supportEmailButton(_supportEmail),
+              variant: DriftButtonVariant.text,
               onPressed: () => _sendEmail(context),
             ),
           ],

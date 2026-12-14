@@ -15,6 +15,7 @@ import { PadelModule } from './padel/padel.module';
 import { VideoAnalysisModule } from './video-analysis/video-analysis.module';
 import { SwingSessionsModule } from './swing-sessions/swing-sessions.module';
 import { HomeModule } from './home/home.module';
+import { SupportModule } from './support/support.module';
 import { ConnectionsModule } from './connections/connections.module';
 import { SafetyModule } from './safety/safety.module';
 import { MessagingModule } from './messaging/messaging.module';
@@ -78,6 +79,7 @@ import { validateEnvironment } from './config/environment';
     VideoAnalysisModule,
     SwingSessionsModule,
     HomeModule,
+    SupportModule,
     PlayersModule,
     ConnectionsModule,
     SafetyModule,

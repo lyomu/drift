@@ -105,6 +105,8 @@ import '../../features/video_analysis/presentation/video_results_screen.dart';
 import '../../features/video_analysis/presentation/video_upload_screen.dart';
 import '../../features/settings/presentation/blocked_users_screen.dart';
 import '../../features/settings/presentation/contact_support_screen.dart';
+import '../../features/support/presentation/support_chat_screen.dart';
+import '../../features/support/presentation/support_tickets_screen.dart';
 import '../../features/settings/presentation/delete_account_screen.dart';
 import '../../features/settings/presentation/help_screen.dart';
 import '../../features/settings/presentation/legal_screen.dart';
@@ -592,6 +594,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/privacy',
         builder: (context, state) => const PrivacySettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/support/tickets',
+        builder: (context, state) => const SupportTicketsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/support/new',
+        builder: (context, state) => const NewSupportTicketScreen(),
+      ),
+      GoRoute(
+        path: '/settings/support/tickets/:id',
+        builder: (context, state) =>
+            SupportTicketScreen(ticketId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/settings/support/chat',
+        builder: (context, state) => const SupportChatScreen(),
       ),
       GoRoute(
         path: '/settings/blocked-users',
