@@ -259,12 +259,6 @@ export const fr: Record<MessageKey, string> = {
   'mail.welcomeClub.body':
     'Bienvenue sur Drift Tennis — nous sommes ravis que {club} rejoigne la communauté.\n\nL’espace de votre club est prêt. Ajoutez les informations qui aident les joueurs à vous trouver,\ninvitez votre équipe et publiez votre première annonce quand vous le souhaitez.\n\nNous sommes heureux de vous accueillir et avons hâte de voir votre communauté grandir.',
 
-  'mail.waitlist.subject': 'Vous êtes sur la liste d’attente Drift Tennis',
-  'mail.waitlist.greetingNamed':
-    'Vous êtes sur la liste de Drift Tennis, {name}.',
-  'mail.waitlist.greeting': 'Vous êtes sur la liste de Drift Tennis.',
-  'mail.waitlist.body':
-    'Nous vous enverrons les nouvelles du lancement ainsi que, de temps en temps, des actualités\nou offres Drift Tennis. Pour ne plus recevoir d’e-mails non essentiels, écrivez à serve@driftsports.app\navec « Unsubscribe » en objet.\nL’inscription et le jeu sont gratuits pendant notre lancement.\nAndroid d’abord, iOS ensuite.\n\nSi vous ne vous êtes pas inscrit, ignorez cet e-mail et contactez-nous si vous souhaitez\nque l’adresse soit supprimée.',
 
   // Daily tennis fact (Notification Centre only, no push)
   'tennisFact.notificationTitle': 'Votre ace du jour',

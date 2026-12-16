@@ -234,32 +234,6 @@ export class MailerService {
     );
   }
 
-  /**
-   * Waitlist confirmation for the public site. Not a `MailPurpose` — that
-   * union is for verification-code mails, and this carries no code.
-   *
-   * The promise here has to match the public privacy copy: launch news first,
-   * followed only by occasional internal Drift Tennis updates or offers.
-   */
-  async sendWaitlistConfirmation(
-    to: string,
-    firstName?: string,
-    locale: LocaleCode = DEFAULT_LOCALE,
-  ): Promise<boolean> {
-    const name = firstName?.trim();
-    const greeting = name
-      ? t(locale, 'mail.waitlist.greetingNamed', { name })
-      : t(locale, 'mail.waitlist.greeting');
-
-    return this.send(
-      to,
-      t(locale, 'mail.waitlist.subject'),
-      [greeting, '', t(locale, 'mail.waitlist.body'), '', 'Drift Tennis'].join(
-        '\n',
-      ),
-    );
-  }
-
   async sendSupportReply(
     to: string,
     ticketSubject: string,
