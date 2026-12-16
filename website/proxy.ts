@@ -22,23 +22,10 @@ import { SITE_URL, WAITLIST_HOST } from "@/lib/site";
  * form, and unprefixed English pages are served by a rewrite, so every locale
  * has exactly one canonical URL (search engines see three, not six).
  *
- * HOST SPLIT: the same app serves two origins. The apex is the landing site;
- * `waitlist.driftsports.app` serves only the waitlist page, at that origin's
- * root. Locale detection is identical on both — the waitlist host's `/` is
- * rewritten to `/{locale}/waitlist` rather than to `/{locale}`.
- *
- * Each page therefore has exactly one home: `/waitlist` on the apex permanently
- * redirects to the waitlist origin, and any non-waitlist path on the waitlist
- * origin redirects back to the apex. Without both halves the two hosts would
- * serve duplicate copies of the same pages and split their own search ranking.
- *
- * ONE EXCEPTION: the legal documents are excluded from the matcher (below), so
- * they are served rather than redirected on the waitlist host too. That is
- * harmless — each one sets a self-referencing canonical on the apex
- * (`englishOnlyMetadata`), so a crawler that reaches
- * `waitlist.driftsports.app/terms` is told the real URL. Bringing them into the
- * matcher would mean giving them a locale passthrough they do not otherwise
- * need, to avoid being rewritten to a `/en/terms` route that does not exist.
+ * RETIRED WAITLIST: registration is open, so `waitlist.driftsports.app` and
+ * `/waitlist` permanently redirect to the landing page. Links to both were
+ * shared before launch and must keep working. The legal documents are excluded
+ * from the matcher, so they are still served on that host.
  */
 const COOKIE = "drift-locale";
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -85,36 +72,6 @@ function splitLocale(pathname: string): {
   return { prefix: "", rest: pathname };
 }
 
-/**
- * The waitlist origin: one page at the root, per locale. Anything else there
- * belongs to the landing site and is sent to the apex.
- */
-function proxyWaitlistHost(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const { prefix, rest } = splitLocale(pathname);
-
-  // `/`, `/fr`, `/es` (with or without a trailing slash) are the waitlist page.
-  if (rest === "" || rest === "/") {
-    const locale = prefix === "" ? detectLocale(request) : prefix.slice(1);
-    const response = NextResponse.rewrite(
-      new URL(`/${locale}/waitlist`, request.url),
-    );
-    if (request.cookies.get(COOKIE)?.value !== locale) {
-      response.cookies.set(COOKIE, locale, {
-        path: "/",
-        maxAge: ONE_YEAR,
-        sameSite: "lax",
-      });
-    }
-    return response;
-  }
-
-  // Everything else lives on the apex. `/api/*` never reaches here (the
-  // matcher excludes it), so the waitlist form still posts same-origin to
-  // `/api/waitlist` on this host and `form-action 'self'` continues to hold.
-  return NextResponse.redirect(new URL(pathname, SITE_URL), 308);
-}
-
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -122,10 +79,11 @@ export default function proxy(request: NextRequest) {
   // former is the name the browser asked for, which is what distinguishes the
   // two origins.
   const host = request.headers.get("host")?.split(":")[0].toLowerCase();
-  if (host === WAITLIST_HOST) return proxyWaitlistHost(request);
+  if (host === WAITLIST_HOST) {
+    const { prefix } = splitLocale(pathname);
+    return NextResponse.redirect(new URL(prefix || "/", SITE_URL), 308);
+  }
 
-  // On the apex the waitlist has moved. Redirect rather than rewrite so the
-  // address bar, canonical and any shared link all agree on one origin.
   const waitlistPath = splitLocale(pathname);
   if (
     waitlistPath.rest === "/waitlist" ||
@@ -133,7 +91,7 @@ export default function proxy(request: NextRequest) {
   ) {
     const target = waitlistPath.prefix === "" ? "/" : waitlistPath.prefix;
     return NextResponse.redirect(
-      new URL(target, `https://${WAITLIST_HOST}`),
+      new URL(target, SITE_URL),
       308,
     );
   }

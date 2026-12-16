@@ -3,36 +3,27 @@
  * links point at the English-only legal documents, so they stay
  * route-prefixed (`/terms`), while the product links carry the locale prefix
  * so they resolve back into the right language from any page.
- *
- * `absoluteLinks` is set by the waitlist page, which renders on a different
- * origin: there a root-relative href would stay on the waitlist host, where
- * none of these pages exist. Off by default so the landing page keeps client
- * navigation rather than reloading the document on every footer link.
  */
 import Image from "next/image";
 import Link from "next/link";
 
 import { getDictionary, legalLinks } from "@/lib/content";
 import { localeHref, type Locale } from "@/lib/locales";
-import { absoluteUrl, apexUrl, waitlistUrl } from "@/lib/site";
+import { PLAY_STORE_URL } from "@/lib/site";
 
 export function SiteFooter({
   locale = "en",
-  absoluteLinks = false,
 }: {
   locale?: Locale;
-  absoluteLinks?: boolean;
 }) {
   const t = getDictionary(locale);
 
-  const site = (path: string) =>
-    absoluteLinks ? apexUrl(locale, path) : localeHref(locale, path);
+  const site = (path: string) => localeHref(locale, path);
 
   const productLinks = [
     { href: site("/#discover"), label: t.footer.theLoop },
     { href: site("/#clubs"), label: t.footer.forClubs },
-    // Always absolute: the waitlist is on its own origin from every page.
-    { href: waitlistUrl(locale), label: t.footer.join, featured: true },
+    { href: PLAY_STORE_URL, label: t.footer.join, featured: true },
   ] as const;
 
   return (
@@ -68,7 +59,7 @@ export function SiteFooter({
               <li key={link.href}>
                 <Link
                   className="hover:text-[var(--color-primary-dark)]"
-                  href={absoluteLinks ? absoluteUrl(link.href) : link.href}
+                  href={link.href}
                 >
                   {link.label}
                 </Link>

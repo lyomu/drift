@@ -10,7 +10,7 @@
  * and in the chip rail below it, so the pair is reachable at every width with
  * no gap between the two layouts.
  *
- * `minimal` drops the rail and the CTA entirely. The waitlist and legal
+ * `minimal` drops the rail and the CTA entirely. The legal
  * pages use it: their anchors would point at sections that do not exist on
  * those routes, and a conversion page should not offer five ways to leave.
  * The language switcher stays even in the minimal variant: picking up the
@@ -26,23 +26,17 @@ import { ConsoleLinks } from "./console-links";
 import { LocaleSwitcher } from "./locale-switcher";
 import { getDictionary } from "@/lib/content";
 import { localeHref, type Locale } from "@/lib/locales";
-import { apexUrl, waitlistUrl } from "@/lib/site";
+import { PLAY_STORE_URL } from "@/lib/site";
 
 export function SiteHeader({
   locale = "en",
   minimal = false,
-  absoluteLinks = false,
 }: {
   locale?: Locale;
   minimal?: boolean;
-  /**
-   * Set by pages rendered on the waitlist origin: the way back to the site has
-   * to cross hosts, and a root-relative href would stay put.
-   */
-  absoluteLinks?: boolean;
 }) {
   const t = getDictionary(locale);
-  const home = absoluteLinks ? apexUrl(locale, "/") : localeHref(locale, "/");
+  const home = localeHref(locale, "/");
 
   if (minimal) {
     return (
@@ -101,7 +95,7 @@ export function SiteHeader({
         <ConsoleLinks locale={locale} variant="bar" />
 
         <Link
-          href={waitlistUrl(locale)}
+          href={PLAY_STORE_URL}
           className="btn-primary ml-auto !px-4 !py-2 text-sm lg:ml-4 xl:ml-6"
         >
           {t.header.joinCta}

@@ -1,7 +1,7 @@
 /**
  * Copy dispatch for the public site.
  *
- * Every string on the landing and waitlist pages lives in one of the three
+ * The landing page's translated strings live in one of the three
  * locale files (`en.ts`, `fr.ts`, `es.ts`); this module resolves the locale to
  * its dictionary and holds the few pieces of content that are NOT translated
  * (the illustrative standings rows: names and scores read the same in every

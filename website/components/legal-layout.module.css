@@ -5,7 +5,7 @@
   --cream: #f6f7f2;
   --muted: #a6beb5;
   --body: #48645b;
-  --lime: #c7f34d;
+  --lime: #1c91d0;
   --green: #178455;
   --blue: #1596c7;
   min-height: 100vh;
@@ -352,7 +352,7 @@
   color: var(--cream);
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgb(199 243 77 / 0.4);
+  text-decoration-color: rgb(28 145 208 / 0.4);
   text-underline-offset: 0.2em;
 }
 
@@ -532,3 +532,6 @@
     transition: none !important;
   }
 }
+
+/* The accent is brand blue, so the filled CTA carries white type. */
+.legalSurface .appLink, .legalSurface .appLink:hover { color: #fff; }

@@ -6,7 +6,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { Locale } from "@/lib/locales";
 import { dmSerifDisplay, outfit } from "@/lib/fonts";
-import { waitlistUrl } from "@/lib/site";
+import { getDictionary } from "@/lib/content";
+import { CLUB_SIGN_UP_URL, COACH_SIGN_UP_URL, PLAY_STORE_URL } from "@/lib/site";
 
 import styles from "./landing-page.module.css";
 
@@ -86,19 +87,25 @@ function StoreButton({
   eyebrow,
   label,
 }: {
-  href: string;
+  /** Omitted for a store we are not on yet: renders as a label, not a link. */
+  href?: string;
   platform: "apple" | "google";
   eyebrow: string;
   label: string;
 }) {
-  return (
-    <a className={styles.storeButton} href={href} aria-label={`Join the waitlist for ${label}`}>
+  const content = (
+    <>
       {platform === "apple" ? <StoreIcon platform="apple" /> : <PlayStoreIcon />}
       <span>
         <small>{eyebrow}</small>
         <strong>{label}</strong>
       </span>
-    </a>
+    </>
+  );
+  return href ? (
+    <a className={styles.storeButton} href={href}>{content}</a>
+  ) : (
+    <span className={`${styles.storeButton} ${styles.storeButtonSoon}`}>{content}</span>
   );
 }
 
@@ -139,12 +146,13 @@ function DownloadPhonePreview() {
 /**
  * THESIS: Drift is a weekly tennis ritual, not a generic app pitch.
  * OWN-WORLD: dark evergreen courts, chalk-white type, acid-lime actions and Outfit.
- * STORY: visitors see how a match becomes a season, then join the waitlist.
+ * STORY: visitors see how a match becomes a season, then get the app and register.
  * FIRST VIEWPORT: full-bleed court photography with a left-aligned action stack.
  * FORM: Pen's staged, full-width editorial landing page; source-export fidelity leads.
  */
 export function LandingPage({ locale }: LandingPageProps) {
-  const waitlist = waitlistUrl(locale);
+  const t = getDictionary(locale);
+  const getApp = t.header.joinCta.toLocaleUpperCase(locale);
   const rootRef = useRef<HTMLElement>(null);
   const [heroSlide, setHeroSlide] = useState(0);
 
@@ -224,15 +232,15 @@ export function LandingPage({ locale }: LandingPageProps) {
             <a href="#clubs">FOR CLUBS</a>
             <a href="#training">FOR COACHES</a>
           </nav>
-          <a className={styles.appLink} href={waitlist}>
-            JOIN WAITING LIST
+          <a className={styles.appLink} href={PLAY_STORE_URL}>
+            {getApp}
           </a>
         </header>
         <div className={`${styles.inner} ${styles.heroContent}`}>
           <h1>{heroSlides[heroSlide].title.map((line) => <span key={line}>{line}</span>)}</h1>
           <p>{heroSlides[heroSlide].description}</p>
           <div className={styles.heroActions}>
-            <Button href={waitlist}>JOIN WAITING LIST</Button>
+            <Button href={PLAY_STORE_URL}>{getApp}</Button>
             <a className={styles.textAction} href="#clubs"><BuildingIcon /> FOR CLUBS / COACHES</a>
           </div>
         </div>
@@ -257,7 +265,7 @@ export function LandingPage({ locale }: LandingPageProps) {
               <Kicker>ABOUT DRIFT</Kicker>
               <SectionTitle>Built around the people who power the game.</SectionTitle>
               <SectionBody>Drift is a connected tennis platform built for players, coaches, clubs and communities. We make it easier for players to find opponents, discover local coaches, organise matches, join competitions, discover courts and track their progress, while giving coaches a platform to connect with players and support their development. For clubs, Drift simplifies the management of members, competitions, fixtures, results, standings, courts and communication. By bringing every part of the tennis community into one ecosystem, Drift helps create more opportunities to <strong>play, compete, connect and grow the game.</strong></SectionBody>
-              <Button href={waitlist}>JOIN THE WAITLIST</Button>
+              <Button href={PLAY_STORE_URL}>{getApp}</Button>
             </div>
             <div className={`${styles.photoPanel} ${styles.aboutPhoto}`} />
           </div>
@@ -303,7 +311,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           <SectionTitle>Manage your club</SectionTitle>
           <SectionBody>Bring your tennis and padel players, courts, coaches and competitions together with Drift. Manage memberships, organise leagues and tournaments, coordinate fixtures, schedules and results, and keep your community informed and connected. From everyday club activities to competitive events and player development, Drift gives you the tools to simplify your tennis or padel club management, engage your members and create more opportunities for everyone to play, compete and grow.</SectionBody>
           <div style={{ display: "flex", gap: "32px", alignItems: "center", marginTop: "32px" }}>
-            <Button href={waitlist}>ONBOARD YOUR CLUB TODAY</Button>
+            <Button href={CLUB_SIGN_UP_URL}>{t.landing.onboardClub}</Button>
             <a className={styles.clubsAction} href="#clubs" style={{ margin: 0 }}>EXPLORE CLUBS <Arrow /></a>
           </div>
         </div>
@@ -316,7 +324,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           <SectionTitle>A new game to play. More people to meet.</SectionTitle>
           <SectionBody>Padel is fast, social and easy to get into. Find players who match your energy, discover courts near you and organise your next game without the group-chat scramble.</SectionBody>
           <SectionBody>Whether you are picking up a racket for the first time or already hooked, Drift helps you play more, meet more people and keep improving.</SectionBody>
-          <Button href={waitlist}>PLAY PADEL WITH DRIFT</Button>
+          <Button href={PLAY_STORE_URL}>{t.landing.playPadel}</Button>
         </div>
       </section>
 
@@ -326,7 +334,7 @@ export function LandingPage({ locale }: LandingPageProps) {
             <Kicker lime>FOR COACHES</Kicker>
             <SectionTitle>Grow your coaching. Find more players.</SectionTitle>
             <SectionBody>Join Drift and put your coaching services in front of players actively looking to improve their game. Build your coaching profile, showcase your experience and specialities, connect with players at different levels, manage coaching opportunities and grow your presence within the tennis community.</SectionBody>
-            <Button href={waitlist}>SIGN UP AS A COACH</Button>
+            <Button href={COACH_SIGN_UP_URL}>{t.landing.coachSignUp}</Button>
           </div>
           <div className={styles.trainingMedia} aria-hidden="true">
             <div className={styles.trainingPhoto} />
@@ -391,8 +399,8 @@ export function LandingPage({ locale }: LandingPageProps) {
             </h2>
             <SectionBody>Players at your level. Courts around the corner. Competitive matches without the group-chat chaos.</SectionBody>
             <div className={styles.storeButtons}>
-              <StoreButton href={waitlist} platform="apple" eyebrow="Download on the" label="App Store" />
-              <StoreButton href={waitlist} platform="google" eyebrow="Get it on" label="Google Play" />
+              <StoreButton platform="apple" eyebrow={t.landing.appStoreSoon} label="App Store" />
+              <StoreButton href={PLAY_STORE_URL} platform="google" eyebrow={t.landing.getItOn} label="Google Play" />
             </div>
           </div>
           <DownloadPhonePreview />

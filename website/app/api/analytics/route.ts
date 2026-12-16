@@ -6,7 +6,7 @@
  * reads `process.env` is therefore evaluated at BUILD time, which bakes the
  * keys into the HTML and binds the image to one environment — the exact trap
  * `NEXT_PUBLIC_*` sets, and the one documented at the top of
- * `app/api/waitlist/route.ts`. Forcing the layouts dynamic to dodge it would
+ * the other runtime-env route handlers. Forcing the layouts dynamic to dodge it would
  * cost the whole site its static rendering, which is a bad trade for a
  * marketing page.
  *

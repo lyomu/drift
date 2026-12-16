@@ -50,7 +50,7 @@ export default function DataPrivacyPage() {
               <tr><td>Messages, match proposals, scores, reflections, club posts and reactions</td><td>Run conversations, fixtures, results, competition records and community features</td><td>The relevant conversation, match, club or competition participants</td></tr>
               <tr><td>Reports and support requests</td><td>Investigate safety issues, resolve problems and protect the community</td><td>Authorised Drift Tennis staff</td></tr>
               <tr><td>Notification preferences and device token</td><td>Send the in-app and push notifications you have enabled</td><td>Drift Tennis</td></tr>
-              <tr><td>Waitlist name, email, interest, optional country, city and level</td><td>Tell you about the launch, internal product updates and Drift Tennis offers</td><td>Drift Tennis</td></tr>
+              <tr><td>Pre-launch waitlist (now closed): name, email, interest, optional country, city and level</td><td>Tell you about the launch, internal product updates and Drift Tennis offers</td><td>Drift Tennis</td></tr>
               <tr><td>Club subscription and billing records</td><td>Operate paid club services, provide receipts and meet accounting obligations</td><td>Drift Tennis and the payment provider you use at checkout</td></tr>
             </tbody>
           </table>
