@@ -5,7 +5,7 @@
  * WHY THESE ARE NOT `NEXT_PUBLIC_*`: that prefix is inlined at build time,
  * which binds an image to one environment — the trap `club-admin` and
  * `platform-admin` are already in, documented at the top of
- * `app/api/waitlist/route.ts`. Reading them in a layout would be no better:
+ * the other runtime-env route handlers. Reading them in a layout would be no better:
  * every page here is statically prerendered, so a server component reading
  * `process.env` is evaluated at build time and bakes the keys into the HTML
  * just as surely. The only caller is therefore the `force-dynamic` handler in

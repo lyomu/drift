@@ -1,19 +1,14 @@
 /**
- * The Final: the page's close and its one real conversion action.
+ * The Final: the page's close and its one real conversion action, which sends
+ * players to the Play listing to register.
  *
- * This section used to render two non-functional store buttons — a `<span>`
- * reading "Get it on Google Play — soon" and another for iOS — because the
- * listings do not exist yet (Play submission in progress). Honest, but it
- * left the page with nothing to actually do. The waitlist replaces them: the
- * store note stays as context, the CTA is now live.
- *
- * Still no counts, no countdown, no "spots remaining" — DESIGN.md rule 4.
+ * No counts, no countdown, no "spots remaining" — DESIGN.md rule 4.
  */
 import Image from "next/image";
 import Link from "next/link";
 
 import { getDictionary, type Locale } from "@/lib/content";
-import { waitlistUrl } from "@/lib/site";
+import { PLAY_STORE_URL } from "@/lib/site";
 import { images } from "@/lib/images";
 
 export function TheFinal({ locale }: { locale: Locale }) {
@@ -52,7 +47,7 @@ export function TheFinal({ locale }: { locale: Locale }) {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href={waitlistUrl(locale)}
+            href={PLAY_STORE_URL}
             className="btn-primary !bg-white !text-[var(--color-primary-dark)] hover:!bg-[var(--color-primary-light)]"
           >
             {t.final.cta}

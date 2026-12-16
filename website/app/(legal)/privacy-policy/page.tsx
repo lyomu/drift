@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
     >
       <section id="who">
         <h2>Who we are</h2>
-        <p>Drift Tennis (“we”, “us” or “our”) provides a tennis-first platform for players, clubs, coaches and padel players. This Privacy Policy explains how we handle personal information when you use our app, website, waitlist and related services.</p>
+        <p>Drift Tennis (“we”, “us” or “our”) provides a tennis-first platform for players, clubs, coaches and padel players. This Privacy Policy explains how we handle personal information when you use our app, website and related services.</p>
         <p>For privacy questions or requests, contact us at <a href="mailto:serve@driftsports.app">serve@driftsports.app</a>. Our more detailed Data Privacy Notice sits alongside this policy and explains the information categories, purposes and retention approach in a practical format.</p>
       </section>
 
@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
           <li><strong>Profile and play information:</strong> profile photo, bio, tennis or padel level, assessment answers, ratings, goals, preferred formats, availability, preferred clubs and courts, and approximate location information you choose to provide.</li>
           <li><strong>Activity and community information:</strong> connections, messages, match proposals and results, league and club participation, posts, reactions, reports, support requests and learning activity.</li>
           <li><strong>Device and service information:</strong> sign-in and security records, notification preferences and, if you enable push notifications, a device notification token.</li>
-          <li><strong>Waitlist information:</strong> first name, email, player or club interest, and optional country, city and self-reported level.</li>
+          <li><strong>Pre-launch waitlist information (collected before registration opened):</strong> first name, email, player or club interest, and optional country, city and self-reported level.</li>
           <li><strong>Payment-related information:</strong> subscription and billing records for paid club services. Full card details are entered with the payment provider and are not stored by Drift Tennis.</li>
         </ul>
       </section>

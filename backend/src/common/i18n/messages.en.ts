@@ -250,11 +250,6 @@ export const en = {
     'Welcome to Drift Tennis — we’re delighted to have {club} join the community.\n\nYour club space is ready. Add the details that help players find you,\ninvite your team, and share your first announcement when you are ready.\n\nWe’re glad you are here and look forward to seeing your community grow.',
 
   // Email — waitlist
-  'mail.waitlist.subject': "You're on the Drift Tennis waitlist",
-  'mail.waitlist.greetingNamed': "You're on the list for Drift Tennis, {name}.",
-  'mail.waitlist.greeting': "You're on the list for Drift Tennis.",
-  'mail.waitlist.body':
-    'We will send launch news and occasional Drift Tennis product updates\nor offers. To stop non-essential emails, contact serve@driftsports.app\nwith "Unsubscribe" in the subject line.\nIt is free to join and free to play while we get going.\nAndroid first, iOS follows.\n\nIf you did not sign up, ignore this email and contact us if you would\nlike the address removed.',
 
   // Daily tennis fact (Notification Centre only, no push)
   'tennisFact.notificationTitle': 'Your daily ace',

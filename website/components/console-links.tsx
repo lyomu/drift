@@ -2,15 +2,14 @@
  * The way in to Club Admin for clubs and coaches.
  *
  * WHY THE LABEL IS NEVER DROPPED: players do not sign in on the web at all —
- * the player surface is the mobile app, and the only web CTA aimed at them is
- * the waitlist. A bare "Sign in" next to "Join the waitlist" would therefore
+ * the player surface is the mobile app, and the web CTA aimed at them goes to
+ * the Play listing. A bare "Sign in" next to "Get the app" would therefore
  * read as a second player path that does not exist. "Clubs & coaches" is what
  * makes the pair unambiguous, so it stays visible at every width rather than
  * being hidden on smaller screens to save room.
  *
- * Coaches share the club destination on purpose. There is no coach console and
- * no coach signup today (`club-admin/app/signup` only redirects to the club
- * request form), so both audiences land on the same honest entry point.
+ * These are the club destinations. Coaches register through their own page,
+ * linked from the coaches section of the landing page.
  *
  * Two variants, one source of truth for the destinations and the copy:
  *   `bar`  — the desktop header row, shown from `lg` up.

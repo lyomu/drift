@@ -243,11 +243,6 @@ export const es: Record<MessageKey, string> = {
   'mail.welcomeClub.body':
     'Bienvenido a Drift Tennis: nos encanta que {club} se una a la comunidad.\n\nEl espacio de tu club está listo. Añade los datos que ayudan a los jugadores a encontrarte,\ninvita a tu equipo y comparte tu primer anuncio cuando quieras.\n\nNos alegra tenerte aquí y tenemos ganas de ver crecer tu comunidad.',
 
-  'mail.waitlist.subject': 'Estás en la lista de espera de Drift Tennis',
-  'mail.waitlist.greetingNamed': 'Estás en la lista de Drift Tennis, {name}.',
-  'mail.waitlist.greeting': 'Estás en la lista de Drift Tennis.',
-  'mail.waitlist.body':
-    'Te enviaremos novedades del lanzamiento y, de vez en cuando, noticias u ofertas\nde Drift Tennis. Para dejar de recibir correos no esenciales, escribe a serve@driftsports.app\ncon «Unsubscribe» en el asunto.\nUnirse y jugar es gratis mientras arrancamos.\nPrimero Android, después iOS.\n\nSi no te has apuntado, ignora este correo y escríbenos si quieres\nque eliminemos la dirección.',
 
   // Daily tennis fact (Notification Centre only, no push)
   'tennisFact.notificationTitle': 'Tu as del día',

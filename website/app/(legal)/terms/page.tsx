@@ -30,7 +30,7 @@ export default function TermsPage() {
     >
       <section id="agreement">
         <h2>Your agreement</h2>
-        <p>These Terms and Conditions govern your use of the Drift Tennis mobile app, website, club tools and related services (together, “Drift Tennis” or the “Service”). By creating an account, joining the waitlist or using the Service, you agree to these terms and to our Privacy Policy.</p>
+        <p>These Terms and Conditions govern your use of the Drift Tennis mobile app, website, club tools and related services (together, “Drift Tennis” or the “Service”). By creating an account or using the Service, you agree to these terms and to our Privacy Policy.</p>
         <p>If you use Drift Tennis for a club, organisation or other group, you confirm that you are authorised to accept these terms for that group. If you do not agree, please do not use the Service.</p>
       </section>
 

@@ -33,28 +33,6 @@ export type Chapter = {
   coda?: Coda;
 };
 
-export type WaitlistOption = { value: string; label: string; hint?: string };
-
-export type WaitlistFormCopy = {
-  firstName: string;
-  firstNamePlaceholder: string;
-  email: string;
-  legend: string;
-  country: string;
-  optional: string;
-  selectCountry: string;
-  city: string;
-  cityPlaceholder: string;
-  level: string;
-  errorFirstName: string;
-  errorEmail: string;
-  errorGeneric: string;
-  submitting: string;
-  submit: string;
-  badge: string;
-  privacyLink: string;
-};
-
 export type Dictionary = {
   locale: string;
   meta: { title: string; description: string };
@@ -162,16 +140,12 @@ export type Dictionary = {
     legalAria: string;
     copyright: string;
   };
-  waitlist: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    /** ~150-character search-result description; `body` is too long for it. */
-    metaDescription: string;
-    note: string;
-    audiences: WaitlistOption[];
-    levels: WaitlistOption[];
-    success: { title: string; personalTitle: string; body: string };
-    form: WaitlistFormCopy;
+  /** Calls to action on the landing page (`components/v2`). */
+  landing: {
+    onboardClub: string;
+    playPadel: string;
+    coachSignUp: string;
+    getItOn: string;
+    appStoreSoon: string;
   };
 };

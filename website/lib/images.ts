@@ -70,11 +70,4 @@ export const images = {
     height: 2000,
     focal: "center 60%",
   },
-  waitlist: {
-    src: "/images/blue-court-net.jpg",
-    alt: "The net and service lines of an empty blue hard court.",
-    width: 2000,
-    height: 3000,
-    focal: "center 50%",
-  },
 } as const satisfies Record<string, SiteImage>;
